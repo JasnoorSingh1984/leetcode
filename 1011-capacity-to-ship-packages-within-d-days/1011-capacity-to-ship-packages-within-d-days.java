@@ -1,30 +1,25 @@
 class Solution {
-    public boolean get(int[] arr,int cap,int days){
-        int day=1,load=0;
-        for (int i=0;i<arr.length;i++){
-            if (arr[i]+load>cap){
-                day=day+1;
-                load=arr[i];
+    public int find(int[] nums,int mid){
+        int lead=0;
+        int day=1;
+        for (int i=0;i<nums.length;i++){
+            if (lead+nums[i]>mid){
+                day++;
+                lead=nums[i];
             }else{
-                load+=arr[i];
+                lead+=nums[i];
             }
         }
 
-        if (day<=days){
-            return true;
-        }else{
-            return false;
-        }
-
+        return day;
     }
+
     public int shipWithinDays(int[] arr, int days) {
-        int sum=0;
         int max=0;
+        int sum=0;
         for (int i=0;i<arr.length;i++){
+            max=Math.max(max,arr[i]);
             sum+=arr[i];
-            if (arr[i]>max){
-                max=arr[i];
-            }
         }
 
         int low=max;
@@ -32,8 +27,9 @@ class Solution {
         int ans=-1;
         while (low<=high){
             int mid=low+(high-low)/2;
+            int day=find(arr,mid);
 
-            if (get(arr,mid,days)){
+            if (day<=days){
                 ans=mid;
                 high=mid-1;
             }else{
