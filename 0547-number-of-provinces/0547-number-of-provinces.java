@@ -6,7 +6,7 @@ class Solution {
         boolean[] vis=new boolean[m];
         for (int i=0;i<m;i++){
             if (!vis[i]){
-                bfs(i,arr,vis);
+                dfs(i,arr,vis);
                 count++;
             }
         }
@@ -14,20 +14,30 @@ class Solution {
         return count;
     }
 
-    public void bfs(int i,int[][] arr,boolean[] vis){
+    public void dfs(int i,int[][] arr,boolean[] vis){
         int m=arr.length;
-        Queue<Integer> q=new LinkedList<>();
-        q.add(i);
-
-        while (!q.isEmpty()){
-            int curr=q.remove();
-            for (int j=0;j<m;j++){
-                if (arr[curr][j]==1 && vis[j]==false){
-                    q.add(j);
-                    vis[j]=true;
-                }
+        vis[i]=true;
+        for (int j=0;j<m;j++){
+            if (arr[i][j]==1 && !vis[j]){
+                dfs(j,arr,vis);
             }
         }
-
     }
+
+    // public void bfs(int i,int[][] arr,boolean[] vis){
+    //     int m=arr.length;
+    //     Queue<Integer> q=new LinkedList<>();
+    //     q.add(i);
+
+    //     while (!q.isEmpty()){
+    //         int curr=q.remove();
+    //         for (int j=0;j<m;j++){
+    //             if (arr[curr][j]==1 && vis[j]==false){
+    //                 q.add(j);
+    //                 vis[j]=true;
+    //             }
+    //         }
+    //     }
+
+    // }
 }
