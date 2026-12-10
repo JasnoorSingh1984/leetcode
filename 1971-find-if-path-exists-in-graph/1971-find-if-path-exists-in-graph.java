@@ -15,9 +15,18 @@ class Solution {
 
         boolean[] vis=new boolean[n];
         vis[start]=true;
-        bfs(start,ajs,vis);
+        dfs(start,ajs,vis);
 
         return vis[end]==true;
+    }
+
+    public void dfs(int i,List<List<Integer>> arr,boolean[] vis){
+        vis[i]=true;
+        for (int ele:arr.get(i)){
+            if (!vis[ele]){
+                dfs(ele,arr,vis);
+            }
+        }
     }
 
     public void bfs(int start,List<List<Integer>> ajs,boolean[] vis){
